@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Xupisco Store 💰</title>
+
+  <!-- FAVICON -->
+  <link rel="icon" type="image/png" href="https://i.imgur.com/6WE9jvd.png">
+
+  <!-- SEO / SOCIAL -->
+  <meta name="description" content="Contas premium com entrega imediata.">
+  <meta property="og:title" content="Xupisco Store – Contas Premium com Entrega Imediata">
+  <meta property="og:description" content="Contas Slap God, Pro, Ultra, Master e Épica com tudo desbloqueado. Entrega rápida e suporte 24/7.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://seudominio.com">
+  <meta property="og:image" content="https://seudominio.com/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://seudominio.com">
+
+  <style>
+    :root{--bg:#111;--card:#222;--text:#fff;--accent:#6f00ff;--particle:#6f00ff}
+    [data-theme="floresta"]{--bg:#0f230f;--card:#1a2e1a;--text:#e6ffe6;--accent:#00ff66;--particle:#00ff66}
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+    html,body{height:auto;min-height:100vh}
+    body{background:var(--bg);color:var(--text);padding:2rem;transition:background .4s}
+    h1{text-align:center;margin:2rem 0;font-size:2.8rem;font-weight:900;text-shadow:0 0 20px var(--accent)}
+    h1 span{font-size:1.5rem;vertical-align:middle}
+    .btn-theme{position:fixed;top:15px;right:15px;background:var(--accent);color:#fff;border:none;border-radius:50px;padding:.6rem 1.2rem;font-weight:700;cursor:pointer;z-index:1000}
+    .grid{display:grid;gap:2.5rem;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));max-width:1200px;margin:2rem auto}
+    .card{background:var(--card);border-radius:20px;padding:2rem;cursor:pointer;transition:all .4s}
+    .card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 20px 40px var(--accent)}
+    h3{margin:0 0 .5rem;font-size:1.5rem;font-weight:800}
+    p{margin:.3rem 0;opacity:.9;font-size:1.1rem}
+    .price{color:var(--accent);font-weight:800;font-size:1.4rem;text-shadow:0 0 8px var(--accent)}
+    .modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:999}
+    .menu{background:var(--card);border-radius:20px;padding:2rem;max-width:500px;width:90%;text-align:center;box-shadow:0 0 30px var(--accent);position:relative}
+    .close{position:absolute;top:1rem;right:1.5rem;font-size:2rem;cursor:pointer}
+    .contact-section{margin:4rem auto 2rem;max-width:600px;text-align:center}
+    .contact-section h2{margin-bottom:2rem;font-size:2.2rem;font-weight:900}
+    .contact-card{background:var(--card);border-radius:15px;padding:1.5rem;margin:1rem}
+    .contact-card h3{color:var(--accent);margin-bottom:.5rem}
+    .contact-info{font-size:1.2rem}
+    .contact-info a{color:var(--accent);text-decoration:none;font-weight:700}
+    .warning{background:rgba(255,193,7,0.2);border:1px solid #ffc107;border-radius:15px;padding:1rem;margin:2rem auto;max-width:600px;text-align:center}
+    .warning p{font-size:1rem}
+    .equipe-section{margin:4rem auto;max-width:800px;text-align:center}
+    .equipe-section h2{margin-bottom:2rem;font-size:2.2rem;font-weight:900}
+    .equipe-text{font-size:1.1rem;line-height:1.6}
+    .insignias{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:1.5rem}
+    .insignia{background:var(--accent);color:#fff;padding:1rem 1.5rem;border-radius:50px;font-size:1rem;font-weight:700;margin:.5rem}
+    #particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
+    .spark{position:absolute;border-radius:50%;animation:rise 5s linear infinite}
+    @keyframes rise{0%{opacity:0;transform:translateY(100vh) scale(0.2)}50%{opacity:.7}100%{opacity:0;transform:translateY(-100vh) scale(1.5)}}
+
+    /* BOTÃO WHATSAPP FLUTUANTE */
+    .whatsapp-float{
+      position:fixed;
+      bottom:20px;
+      right:20px;
+      z-index:9999;
+      animation: pulse 2s infinite;
+    }
+    .whatsapp-float img{
+      width:60px;
+      height:60px;
+      border-radius:50%;
+      box-shadow:0 0 15px var(--accent);
+    }
+    @keyframes pulse{
+      0%{transform:scale(1)}
+      50%{transform:scale(1.1)}
+      100%{transform:scale(1)}
+    }
+  </style>
+</head>
+<body data-theme="galaxia">
+<button class="btn-theme" onclick="toggleTheme()">🌌 / 🌿</button>
+<h1>Xupisco Store <span>💰</span></h1>
+
+<!-- CONTAS -->
+<div class="grid" id="list"></div>
+
+<!-- MODAL -->
+<div class="modal" id="menu-modal">
+  <div class="menu">
+    <span class="close" onclick="closeMenu()">&times;</span>
+    <h3 id="menu-title"></h3>
+    <p id="menu-desc"></p>
+    <p class="price" id="menu-price"></p>
+    <a id="menu-wa" href="https://wa.me/557381891863?text=Olá, quero comprar a Conta!" target="_blank" rel="noopener noreferrer" class="btn-theme">Comprar via WhatsApp</a>
+  </div>
+</div>
+
+<!-- CONTATOS e AVISO -->
+<div class="contact-section">
+  <h2>📞 Contato de Vendas</h2>
+  <div class="contact-card">
+    <h3>💬 WhatsApp</h3>
+    <div class="contact-info"><a href="https://wa.me/557381891863" target="_blank" rel="noopener noreferrer">+55 73 8189-1863</a></div>
+  </div>
+  <div class="contact-card">
+    <h3>🎮 Discord</h3>
+    <div class="contact-info"><a href="https://discord.com/users/kaliuser11" target="_blank" rel="noopener noreferrer">kaliuser11</a></div>
+  </div>
+  <div class="warning"><p><strong>⚠️ Confie apenas nestes contatos oficiais!</strong><br>Evite golpes - sempre verifique antes de pagar.</p></div>
+</div>
+
+<!-- SOBRE EQUIPE -->
+<div class="equipe-section">
+  <h2>🏆 Sobre Nossa Equipe</h2>
+  <p class="equipe-text">Nossa equipe é composta por profissionais especializados em vendas de contas premium, garantindo entrega rápida, suporte 24/7 e total segurança em cada transação. Todos os processos são gravados para sua proteção.</p>
+  <div class="insignias">
+    <span class="insignia">✅ Vendas Gravadas</span>
+    <span class="insignia">🛡️ Proteção Total</span>
+    <span class="insignia">🔒 Full Acesso</span>
+    <span class="insignia">⚡ Entrega Imediata</span>
+  </div>
+</div>
+
+<!-- BOTÃO WHATSAPP FLUTUANTE -->
+<a href="https://wa.me/557381891863?text=Olá, quero salvar seu contato!" 
+   target="_blank" rel="noopener noreferrer"
+   class="whatsapp-float">
+  <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="WhatsApp">
+</a>
+
+<script>
+const accounts=[
+{name:"Conta Slap God",desc:"Tudo desbloqueado • Nick personalizado",price:"R$ 18"},
+{name:"Conta Pro",desc:"Tudo desbloqueado • Nick personalizado",price:"R$ 18"},
+{name:"Conta Ultra",desc:"Tudo desbloqueado • Nick personalizado",price:"R$ 18"},
+{name:"Conta Master",desc:"Tudo desbloqueado • Nick personalizado",price:"R$ 18"},
+{name:"Conta Épica",desc:"Tudo desbloqueado • Nick personalizado",price:"R$ 20"}
+];
+
+// TEMA + PARTICULAS + LOCALSTORAGE
+function toggleTheme(){
+  const newTheme=document.body.dataset.theme==='floresta'?'galaxia':'floresta';
+  document.body.dataset.theme=newTheme;
+  localStorage.setItem('theme',newTheme);
+  updateParticles();
+}
+function updateParticles(){
+  const container=document.getElementById('particles')||(()=>{const c=document.createElement('div');c.id='particles';document.body.appendChild(c);return c})();
+  container.innerHTML='';
+  const color=getComputedStyle(document.body).getPropertyValue('--particle');
+  for(let i=0;i<40;i++){
+    const spark=document.createElement('div');
+    spark.className='spark';
+    spark.style.left=Math.random()*100+'%';
+    spark.style.width=spark.style.height=Math.random()*3+1+'px';
+    spark.style.background=color;
+    spark.style.animationDelay=Math.random()*5+'s';
+    container.appendChild(spark);
+  }
+}
+
+// MENU FECHÁVEL
+function openCard(i){
+  const a=accounts[i];
+  document.getElementById('menu-title').textContent=a.name;
+  document.getElementById('menu-desc').textContent=a.desc;
+  document.getElementById('menu-price').textContent=a.price;
+  document.getElementById('menu-wa').href=`https://wa.me/557381891863?text=Olá, quero comprar a ${a.name} por ${a.price}!`;
+  document.getElementById('menu-modal').style.display='flex';
+}
+function closeMenu(){document.getElementById('menu-modal').style.display='none'}
+
+// RENDER
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('list').innerHTML=accounts.map((a,i)=>`
+    <div class="card" onclick="openCard(${i})">
+      <h3>${a.name}</h3>
+      <p>${a.desc}</p>
+      <div class="price">${a.price}</div>
+    </div>
+  `).join('');
+  // tema salvo
+  const saved = localStorage.getItem('theme');
+  if(saved){document.body.dataset.theme=saved;updateParticles();}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+document.getElementById('menu-modal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeMenu()});
+updateParticles();
+</script>
+</body>
+</html>
